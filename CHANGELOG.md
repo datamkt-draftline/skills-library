@@ -8,6 +8,10 @@ Historial de cambios significativos por skill. Formato: `### X.Y.Z — YYYY-MM-D
 
 ## analyze-survey
 
+### 1.1.0 — 2026-12-03
+- Incorpora flujo de input alternativo desde Typeform: obtiene respuestas vía API, las mapea al esquema estándar y pasa a análisis sin necesidad de un xlsx.
+- Skill `survey-helper` eliminada: era un router redundante; TreasureAI rutea directamente por las descripciones de cada skill.
+
 ### 1.0.0 — 2026-10-21
 - Versión inicial publicada.
 
@@ -151,14 +155,3 @@ Historial de cambios significativos por skill. Formato: `### X.Y.Z — YYYY-MM-D
 
 ---
 
-## survey-helper
-
-### 2.0.0 — 2026-11-27
-- Refactor completo: convertido en orquestador delgado.
-- El flujo de diseño de encuestas se extrajo a `design-survey`.
-- La capa de API Typeform se renombró a `create-survey`.
-- El dashboard de resultados lo sigue manejando `analyze-survey`.
-- Los 45 xlsx de referencia y `surveys_catalog.md` se movieron a `design-survey`.
-
-### 1.0.0 — 2026-11-27
-- Versión inicial publicada (monolítica, incluía diseño, Typeform y análisis).

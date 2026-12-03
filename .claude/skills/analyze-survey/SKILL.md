@@ -192,6 +192,31 @@ Guardar el HTML en el directorio de trabajo del usuario y llamar `mcp__tas__open
 
 ---
 
+## Input alternativo: resultados desde Typeform (sin XLSX)
+
+Si el usuario no tiene un XLSX pero sí el nombre o ID del formulario en Typeform, obtener las respuestas vía API usando las credenciales de `create-survey`:
+
+1. `GET /forms?search=[nombre]` → confirmar el form correcto (si hay homónimos, pedir selección).
+2. `GET /forms/{id}` → leer definición y registrar `_links.responses`.
+3. Leer respuestas con `page_size=1000`; si `total_items > 1000`, paginar con el cursor `before` y deduplicar por token.
+4. Mapear respuestas al esquema estándar:
+
+| Campo estándar | Cómo resolverlo desde Typeform |
+|---|---|
+| `instancia` | Nombre del formulario / nombre del evento |
+| `puntaje` | Campo Overall Liking (1–9) — buscar por título/ref que contenga "liking", "gusto", "gustó" |
+| `intencion` | Intención de compra (1–5) — buscar título que contenga "compra", "comprar", "compraría" |
+| `momento` | Ocasión / momento de consumo (choice o text) |
+| `genero` | Campo de género demográfico |
+| `edad` | Campo de edad (número o rango de texto) |
+
+Si una encuesta no tiene alguno de estos campos, dejarlo como `null` y avisarle al usuario qué métricas no estarán disponibles.
+
+5. Guardar el JSON mapeado en el work folder antes de continuar, para no repetir la llamada si algo falla.
+6. Continuar con el Paso 1 (procesamiento) usando ese JSON en lugar del XLSX.
+
+---
+
 ## Notas de cálculo
 
 - **Promedio Ponderado**: `Σ(valor_i × cantidad_i) / Σ(cantidad_i)`

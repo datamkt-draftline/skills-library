@@ -24,7 +24,6 @@ Repositorio creado por el equipo de draftLine Data Marketing Argentina para el a
 | presentacion-bu-las-chile | `presentacion-bu-las-chile` | Genera una presentación PPTX editable con la identidad visual BU LAS + Cervecería Chile. | action |
 | presentacion-bu-las-cmq | `presentacion-bu-las-cmq` | Genera una presentación PPTX editable con la identidad visual BU LAS + Cervecería y Maltería Quilmes Argentina. | action |
 | presentacion-bu-las-fnc | `presentacion-bu-las-fnc` | Genera una presentación PPTX editable con la identidad visual BU LAS + FNC. | action |
-| survey-helper | `survey-helper` | Punto de entrada unificado para todo el flujo de encuestas: orquesta design-survey, create-survey y analyze-survey según la intención del usuario. | action |
 
 ## Convenciones
 
