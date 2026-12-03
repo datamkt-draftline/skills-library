@@ -40,6 +40,9 @@ Historial de cambios significativos por skill. Formato: `### X.Y.Z — YYYY-MM-D
 
 ## create-survey
 
+### 1.1.0 — 2026-12-03
+- Agrega sección "Auto-selección de design por tópico" con tabla de 17 themes corporativos (marca/variedad/evento → theme ID) clonados a la cuenta de Typeform. Los themes se aplican automáticamente al crear un formulario cuando el tópico matchea inequívocamente.
+
 ### 1.0.0 — 2026-11-27
 - Versión inicial publicada como renombrado de `survey-creator`.
 - El PAT de Typeform está embebido en el SKILL.md local; en el repo se reemplaza por placeholder `{{TYPEFORM_PAT}}` — reemplazar por el token real antes de usar en otra instancia.

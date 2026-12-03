@@ -35,6 +35,45 @@ description: Capa técnica para operar Typeform vía API REST con el PAT corpora
 | Inventario de capacidades adicionales, documentación oficial y alcance | [references/capabilities.md](references/capabilities.md) |
 | Fixtures técnicos: ejemplos de sintaxis y pruebas locales, nunca plantillas | [assets/basic-form.json](assets/basic-form.json), [assets/advanced-form.json](assets/advanced-form.json), [assets/theme.json](assets/theme.json), [assets/messages.json](assets/messages.json) |
 
+## Auto-selección de design por tópico
+
+Al crear un formulario nuevo, antes de armar el payload identificar el tópico de la encuesta a partir del brief/nombre/marca indicados por el usuario o la skill `design-survey`. Si el tópico matchea inequívocamente una entrada de la tabla de abajo, aplicar el `theme_id` correspondiente mediante `theme.href = "https://api.eu.typeform.com/themes/<id>"` en el payload de `POST /forms`. No consultar al usuario por el design en este caso — es una convención corporativa pre-aprobada, no una decisión editorial.
+
+Si el tópico **no matchea** ninguna entrada (o la marca no está en la tabla), **no** aplicar ningún design por default: omitir el campo `theme` y dejar que Typeform use el tema estándar, salvo que el usuario especifique otro explícitamente.
+
+Si el tópico matchea **más de una** entrada (p. ej. "Corona Sunsets de Corona Cero"), pedir aclaración antes de elegir — no inferir.
+
+### Tabla de tópico → design
+
+| Tópico de la encuesta | Design name | Theme ID |
+|---|---|---|
+| Cerveza 1890 | 1890 new | `CtfidmFP` |
+| Cerveza Andes Origen variedad Andes Oro | Andes Oro NEA&LIT | `eHH3hiho` |
+| Cerveza Andes Origen (sin variedad específica) | Andes Origen | `VhkqkKw1` |
+| CMQ (Cervecería y Maltería Quilmes, encuestas corporativas de cerveza/música) | Beer | `xWsKIMaz` |
+| Cerveza Brahma | Brahma | `OoucnouP` |
+| Cerveza Corona variedad Corona Cero / Sin Alcohol | Corona Cero | `K4vFwd0U` |
+| Cerveza Corona evento Corona Sunsets | Corona Sunsets 2 | `S45LWrqy` |
+| Cerveza Corona evento Corona Winter | Corona Winter | `jeMauGkH` |
+| Cerveza Flying Fish | Flying Fish | `WJvUPDN9` |
+| Cerveza Michelob Ultra | Michelob Ultra | `NigObPKo` |
+| Cerveza Patagonia | Patagonia | `m9aNnoC7` |
+| Cerveza Quilmes variedad Quilmes 0.0% / Sin Alcohol | Quilmes 0.0% | `sM4IhEUj` |
+| Cerveza Quilmes (sin variedad específica) | Quilmes Brand | `YIGSVaOj` |
+| Cerveza Quilmes evento Quilmes Rock | Quilmes Rock | `W2LB9M2s` |
+| Encuestas internas de la empresa (no de marca) | Smart Ash | `ppgtn9Ni` |
+| Cerveza Stella Artois (sin variedad específica) | Stella Artois beige | `zwuQV0pF` |
+| Cerveza Stella Artois variedad 0.0% / Sin Alcohol | Stella Artois 0.0% | `pwlr5PcQ` |
+
+### Precedencia de desempate
+
+- **Variedad > marca**: si la encuesta es sobre Corona Cero, usar Corona Cero (no Corona genérico).
+- **Evento > marca**: si la encuesta es sobre un evento específico listado (Sunsets, Winter, Rock), usar el design del evento (no el genérico de marca).
+- **Sin Alcohol / 0.0%**: siempre priorizar sobre la variante sin alcohol si la encuesta la menciona.
+- **Design explícito del usuario**: si el usuario indica otro `theme_id`, respetarlo y no aplicar la tabla.
+
+---
+
 ## Flujo de creación
 
 1. Leer la especificación proporcionada. Conservar texto, idioma, orden, tipos, opciones, reglas y decisiones visuales. Resolver únicamente equivalencias técnicas inequívocas. Si falta una decisión editorial imprescindible, pedir la especificación a quien corresponda; omitir propiedades opcionales no indicadas. Si pide un plan o payload técnico sin ejecución, no hacer escrituras.
