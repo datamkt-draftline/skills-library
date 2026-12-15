@@ -123,6 +123,13 @@ Historial de cambios significativos por skill. Formato: `### X.Y.Z — YYYY-MM-D
 
 ---
 
+## pms-gantt
+
+### 1.0.0 — 2026-12-15
+- Versión inicial publicada.
+
+---
+
 ## presentacion-bu-las-cbn
 
 ### 1.0.0 — 2026-10-30
