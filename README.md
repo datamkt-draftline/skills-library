@@ -19,6 +19,7 @@ Repositorio creado por el equipo de draftLine Data Marketing Argentina para el a
 | influencer-audience | `influencer-audience` | Genera una presentación PPTX de audience intelligence para uno o más influencers a partir de datos de CreatorIQ. | action |
 | inversion-abi-dashboard | `inversion-abi-dashboard` | Genera un dashboard HTML interactivo de inversiones ABI 2026 a partir del Excel de inversiones. | action |
 | leila | `leila` | Análisis de social listening a partir de comentarios en xlsx, csv, txt o texto pegado; genera HTML interactivo y archivo limpio descargable. | action |
+| pms-gantt | `pms-gantt` | Muestra el Gantt de PMs (Flying Fish) con HTML embebido; si se adjunta xlsx, regenera el mismo HTML con datos actualizados. | action |
 | presentacion-bu-las-cbn | `presentacion-bu-las-cbn` | Genera una presentación PPTX editable con la identidad visual BU LAS + Cervecería Boliviana Nacional (CBN) Bolivia. | action |
 | presentacion-bu-las-cervepar | `presentacion-bu-las-cervepar` | Genera una presentación PPTX editable con la identidad visual BU LAS + Cervepar Paraguay. | action |
 | presentacion-bu-las-chile | `presentacion-bu-las-chile` | Genera una presentación PPTX editable con la identidad visual BU LAS + Cervecería Chile. | action |
