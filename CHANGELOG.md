@@ -125,6 +125,11 @@ Historial de cambios significativos por skill. Formato: `### X.Y.Z — YYYY-MM-D
 
 ## pms-gantt
 
+### 1.1.0 — 2026-12-17
+- Agrega segunda variante del HTML (`pms-gantt-status.html`) coloreada por estado (completado / pendiente / atrasado) con ejemplos ilustrativos de hitos atrasados (símbolo original difuminado con stripes rojas + símbolo actualizado en la nueva fecha).
+- Simplifica tipos de hitos muy similares (unifica "Presentación marca", "Presentación #2" y "Presentación tratamientos + devolución" en "Presentación"; une "Brief medios" a "Brief") y aumenta el espaciado vertical entre hitos de cada campaña.
+- SKILL.md ahora pregunta al usuario qué variante quiere ver (por tipo de hito o por estado) en cada invocación.
+
 ### 1.0.0 — 2026-12-15
 - Versión inicial publicada.
 
